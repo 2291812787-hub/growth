@@ -27,7 +27,7 @@ jobs:
       - name: Install tools
         run: |
           brew install xcodegen
-          python3 -m pip install --quiet cryptography
+          python3 -c "import cryptography; print('cryptography', cryptography.__version__)"
 
       # 现场签发一张分发证书 + 描述文件：不用任何 p12 密码
       - name: Provision signing material

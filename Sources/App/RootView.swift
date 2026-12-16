@@ -29,7 +29,7 @@ struct RootView: View {
                 }
             }
             .animation(.easeOut(duration: 0.22), value: model.offline)
-            .navigationTitle(model.title)
+            .navigationTitle(Site.displayName)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }
             .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -81,9 +81,9 @@ struct RootView: View {
                     Label("分享这个页面", systemImage: "square.and.arrow.up")
                 }
 
-                if let url = model.webView.url {
+                if let url = model.webView.url, url != Site.url {
                     ShareLink(item: url) {
-                        Label("分享当前学生页", systemImage: "link")
+                        Label("分享当前页面", systemImage: "link")
                     }
                 }
             } label: {

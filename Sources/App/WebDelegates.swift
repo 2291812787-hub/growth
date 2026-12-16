@@ -5,7 +5,8 @@ extension WebModel: WKNavigationDelegate {
                  didFinish navigation: WKNavigation!) {
         DispatchQueue.main.async {
             self.offline = false
-            self.loadProgressDone()
+            self.progress = 1
+            self.isLoading = false
         }
         readUpdatedDate()
     }
@@ -31,11 +32,6 @@ extension WebModel: WKNavigationDelegate {
         // 取消（用户切页面、我们自己 reload）不算失败
         guard !(ns.domain == NSURLErrorDomain && ns.code == NSURLErrorCancelled) else { return }
         DispatchQueue.main.async { self.offline = true }
-    }
-
-    private func loadProgressDone() {
-        progress = 1
-        isLoading = false
     }
 }
 

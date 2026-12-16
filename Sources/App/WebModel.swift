@@ -10,7 +10,7 @@ import WebKit
 final class WebModel: NSObject, ObservableObject {
     @Published var isLoading = false
     @Published var progress: Double = 0
-    @Published var title: String = "成长档案"
+    @Published var title: String = Site.displayName
     @Published var canGoBack = false
     @Published var canGoForward = false
     @Published var offline = false
@@ -52,7 +52,7 @@ final class WebModel: NSObject, ObservableObject {
                 DispatchQueue.main.async { self?.progress = w.estimatedProgress }
             },
             wv.observe(\.title, options: [.new]) { [weak self] w, _ in
-                DispatchQueue.main.async { self?.title = w.title ?? "成长档案" }
+                DispatchQueue.main.async { self?.title = w.title ?? Site.displayName }
             },
             wv.observe(\.canGoBack, options: [.new]) { [weak self] w, _ in
                 DispatchQueue.main.async { self?.canGoBack = w.canGoBack }

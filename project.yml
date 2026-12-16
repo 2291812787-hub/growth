@@ -27,6 +27,7 @@ targets:
   Growth:
     type: application
     platform: iOS
+    scheme: {}
     sources:
       - Sources/App
       - path: Resources/Assets.xcassets

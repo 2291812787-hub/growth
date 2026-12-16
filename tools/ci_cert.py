@@ -119,8 +119,9 @@ def main():
     print("new cert", cert_id)
 
     # 4) 拼 p12（叶子 + 私钥，口令置空）
+    from cryptography.hazmat.primitives.serialization import pkcs12
     leaf_obj = x509.load_der_x509_certificate(leaf)
-    p12 = serialization.pkcs12.serialize_key_and_certificates(
+    p12 = pkcs12.serialize_key_and_certificates(
         name=b"Growth CI", key=key, cert=leaf_obj, cas=None,
         encryption_algorithm=serialization.NoEncryption())
     p12_path = os.path.join(a.out, "ci_dist.p12")

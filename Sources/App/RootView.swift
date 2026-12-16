@@ -47,9 +47,9 @@ struct RootView: View {
 
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
-        ToolbarItem(placement: .topBarLeading) {
+        ToolbarItem(placement: .navigationBarLeading) {
             Button {
-                withAnimation(.snappy) {
+                withAnimation(.easeInOut(duration: 0.2)) {
                     showSearch.toggle()
                     if !showSearch {
                         searchText = ""
@@ -61,7 +61,7 @@ struct RootView: View {
             }
         }
 
-        ToolbarItem(placement: .topBarTrailing) {
+        ToolbarItem(placement: .navigationBarTrailing) {
             Menu {
                 Button {
                     model.reload()
@@ -100,7 +100,7 @@ struct RootView: View {
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .submitLabel(.search)
-                .onChange(of: searchText) { _, v in
+                .onChange(of: searchText) { v in
                     model.search(v) { _ in }
                 }
             if !searchText.isEmpty {

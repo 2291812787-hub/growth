@@ -49,8 +49,12 @@ jobs:
           security unlock-keychain -p actions "$KC"
           security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
           security default-keychain -s "$KC"
-          security import "$RUNNER_TEMP/sign/ci_dist.p12" -k "$KC" -P "growthci" \
-            -T /usr/bin/codesign -T /usr/bin/security -A
+          # openssl 的 PBES2/legacy 差异会让 security import 报 MAC 校验失败，
+          # 所以先用 openssl 转成带口令的传统格式
+          openssl pkcs12 -in "$RUNNER_TEMP/sign/ci_dist.p12" -passin pass: \
+            -nodes -out "$RUNNER_TEMP/sign/keys.pem"
+          cat "$RUNNER_TEMP/sign/keys.pem" | security import /dev/stdin \
+            -k "$KC" -P "" -T /usr/bin/codesign -T /usr/bin/security -A
           security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k actions "$KC"
           security find-identity -v -p codesigning "$KC"
           mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"

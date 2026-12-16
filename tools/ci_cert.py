@@ -120,6 +120,7 @@ def main():
 
     # 4) 拼 p12（叶子 + 私钥，口令置空）
     from cryptography.hazmat.primitives.serialization import pkcs12
+    os.makedirs(a.out, exist_ok=True)
     leaf_obj = x509.load_der_x509_certificate(leaf)
     p12 = pkcs12.serialize_key_and_certificates(
         name=b"Growth CI", key=key, cert=leaf_obj, cas=None,

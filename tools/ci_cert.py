@@ -138,8 +138,14 @@ def main():
     bid = d["data"][0]["id"]
 
     # 6) 描述文件（App Store 类型）
+    # 同名描述文件会 409，先清掉旧的
+    code, d = call("GET", "/v1/profiles?limit=50&fields[profiles]=name,profileType", tok=tok)
+    for p in d.get("data", []):
+        if p["attributes"]["name"] == "Growth CI AppStore":
+            c, _ = call("DELETE", f"/v1/profiles/{p['id']}", tok=tok)
+            print("deleted old profile", p["id"], c)
     body = {"data": {"type": "profiles", "attributes": {
-        "name": f"Growth AppStore {int(time.time())}", "profileType": "IOS_APP_STORE"},
+        "name": "Growth CI AppStore", "profileType": "IOS_APP_STORE"},
         "relationships": {
             "bundleId": {"data": {"type": "bundleIds", "id": bid}},
             "certificates": {"data": [{"type": "certificates", "id": cert_id}]}}}}

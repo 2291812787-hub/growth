@@ -54,3 +54,7 @@ targets:
         TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: ""
+        # CI 现场签发：用固定名字指到那条描述文件，避免自动匹配失败
+        CODE_SIGN_STYLE: Manual
+        PROVISIONING_PROFILE_SPECIFIER: "Growth CI AppStore"
+        CODE_SIGN_IDENTITY: "Apple Distribution"

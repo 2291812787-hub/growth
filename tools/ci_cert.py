@@ -124,7 +124,7 @@ def main():
     leaf_obj = x509.load_der_x509_certificate(leaf)
     p12 = pkcs12.serialize_key_and_certificates(
         name=b"Growth CI", key=key, cert=leaf_obj, cas=None,
-        encryption_algorithm=serialization.NoEncryption())
+        encryption_algorithm=serialization.BestAvailableEncryption(b"growthci"))
     p12_path = os.path.join(a.out, "ci_dist.p12")
     with open(p12_path, "wb") as f:
         f.write(p12)

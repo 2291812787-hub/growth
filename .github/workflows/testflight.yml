@@ -93,6 +93,12 @@ jobs:
             <key>teamID</key><string>M9J47QVZX7</string>
             <key>uploadSymbols</key><true/>
             <key>signingStyle</key><string>manual</string>
+            <key>signingCertificate</key><string>Apple Distribution</string>
+            <key>provisioningProfiles</key>
+            <dict>
+              <key>top.webchangming.growth</key>
+              <string>Growth CI AppStore</string>
+            </dict>
           </dict>
           </plist>
           PLIST
